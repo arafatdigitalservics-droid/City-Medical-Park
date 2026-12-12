@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator account record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 150, "minLength": 3 },
+        "name": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Publicly scoped user account metadata without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120, "minLength": 1 },
+        "role": { "type": "string", "enum": ["patient", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII and medical intake preferences for a patient.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 150, "minLength": 3 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 250 },
+        "emergencyContact": { "type": "string", "maxLength": 120 },
+        "bloodGroup": { "type": "string", "maxLength": 10 },
+        "allergies": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "MedicalService": {
+      "title": "MedicalService",
+      "description": "Medical department and clinical service offered at City Medical Park.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "shortSummary": { "type": "string", "maxLength": 240, "minLength": 10 },
+        "description": { "type": "string", "maxLength": 2000, "minLength": 20 },
+        "category": { "type": "string", "maxLength": 80, "minLength": 2 },
+        "highlights": { "type": "array" },
+        "availability": { "type": "string", "maxLength": 100 },
+        "consultationFee": { "type": "string", "maxLength": 60 },
+        "imageKey": { "type": "string", "maxLength": 200 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "shortSummary", "description", "category", "highlights", "availability", "imageKey", "featured", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "DoctorProfile": {
+      "title": "DoctorProfile",
+      "description": "Specialist physician profile listed in the City Medical Park directory.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120, "minLength": 3 },
+        "specialty": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "departmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "qualifications": { "type": "string", "maxLength": 250, "minLength": 2 },
+        "experienceYears": { "type": "number" },
+        "visitingHours": { "type": "string", "maxLength": 160, "minLength": 3 },
+        "languages": { "type": "array" },
+        "bio": { "type": "string", "maxLength": 1500, "minLength": 20 },
+        "consultationNote": { "type": "string", "maxLength": 300 },
+        "avatarKey": { "type": "string", "maxLength": 200 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "fullName", "specialty", "departmentId", "departmentName", "qualifications", "experienceYears", "visitingHours", "languages", "bio", "avatarKey", "featured", "active", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Online appointment booking and approval workflow record.",
+      "type": "object",
+      "properties": {
+        "patientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "patientPhone": { "type": "string", "maxLength": 30, "minLength": 5 },
+        "patientEmail": { "type": "string", "maxLength": 150, "minLength": 3 },
+        "departmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "doctorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorName": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "preferredDate": { "type": "string", "maxLength": 20, "minLength": 8 },
+        "preferredTime": { "type": "string", "maxLength": 30, "minLength": 2 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "rescheduled", "cancellation_requested", "cancelled", "completed"]
+        },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "referenceCode": { "type": "string", "maxLength": 24, "minLength": 4 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientUid", "patientName", "patientPhone", "patientEmail", "departmentId", "departmentName", "doctorId", "doctorName", "preferredDate", "preferredTime", "notes", "status", "adminNote", "referenceCode", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Patient testimonial displayed on the website when approved.",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string", "maxLength": 100, "minLength": 2 },
+        "patientRole": { "type": "string", "maxLength": 100, "minLength": 2 },
+        "department": { "type": "string", "maxLength": 100, "minLength": 2 },
+        "quote": { "type": "string", "maxLength": 600, "minLength": 10 },
+        "outcome": { "type": "string", "maxLength": 200 },
+        "approved": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientName", "patientRole", "department", "quote", "approved", "featured", "authorUid", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry sent from the City Medical Park contact page.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "email": { "type": "string", "maxLength": 150, "minLength": 3 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "maxLength": 160, "minLength": 2 },
+        "message": { "type": "string", "maxLength": 1500, "minLength": 5 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "name", "email", "phone", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ClinicSettings": {
+      "title": "ClinicSettings",
+      "description": "Verified clinic details, opening hours, and editable About Us copy.",
+      "type": "object",
+      "properties": {
+        "clinicName": { "type": "string", "maxLength": 120, "minLength": 2 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40, "minLength": 5 },
+        "whatsapp": { "type": "string", "maxLength": 40, "minLength": 5 },
+        "emergencyPhone": { "type": "string", "maxLength": 40, "minLength": 5 },
+        "email": { "type": "string", "maxLength": 150 },
+        "address": { "type": "string", "maxLength": 300, "minLength": 5 },
+        "googleMapsUrl": { "type": "string", "maxLength": 300 },
+        "openingHours": { "type": "array" },
+        "aboutHistory": { "type": "string", "maxLength": 2000 },
+        "mission": { "type": "string", "maxLength": 800 },
+        "vision": { "type": "string", "maxLength": 800 },
+        "values": { "type": "array" },
+        "facilitiesHighlight": { "type": "string", "maxLength": 1200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicName", "phone", "whatsapp", "emergencyPhone", "address", "googleMapsUrl", "openingHours", "aboutHistory", "mission", "vision", "values", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator directory."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account records without PII."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated PII and medical intake profile owned by the patient."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/MedicalService" },
+      "description": "Medical departments and clinical service offerings."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/DoctorProfile" },
+      "description": "Doctors directory profiles and visiting schedules."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient appointment requests and status history."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Approved patient testimonials and admin moderation queue."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries from visitors and patients."
+    },
+    "/clinicSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/ClinicSettings" },
+      "description": "Global clinic contact info, opening hours, and about content."
+    }
+  }
+}

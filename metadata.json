@@ -1,0 +1,6 @@
+{
+  "name": "City Medical Park",
+  "description": "Multi-specialty healthcare center in Al Thumama, Doha offering online appointment booking, specialist directories, patient portal, and clinic administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
